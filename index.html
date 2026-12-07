@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agar Mobile Companion</title>
+
+<style>
+body {
+  background: #090d18;
+  color: white;
+  font-family: Arial;
+  padding: 18px;
+  text-align: center;
+}
+
+h1 { color: #35d9ff; }
+
+.panel {
+  background: #171e30;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 14px;
+}
+
+button {
+  background: #35d9ff;
+  color: #090d18;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 5px;
+  font-weight: bold;
+}
+
+.stat {
+  font-size: 25px;
+  color: #35d9ff;
+}
+
+.glitch {
+  animation: glitch .15s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+  100% { transform: translateX(-3px); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>AGAR COMPANION</h1>
+<p>Mobile Mod Lab v1.0</p>
+
+<div class="panel">
+  <h2>BOT LAB</h2>
+  <p id="bots">Bots: OFF</p>
+  <button onclick="toggleBots()">Toggle Bots</button>
+</div>
+
+<div class="panel">
+  <h2>COINS</h2>
+  <div class="stat" id="coins">0</div>
+  <button onclick="addCoins()">+10 Demo Coins</button>
+</div>
+
+<div class="panel">
+  <h2>DNA</h2>
+  <div class="stat" id="dna">0</div>
+  <button onclick="addDNA()">+5 Demo DNA</button>
+</div>
+
+<div class="panel">
+  <h2>LEVEL SYSTEM</h2>
+  <div class="stat" id="level">Level 1</div>
+  <p id="xp">XP: 0</p>
+  <button onclick="addXP()">Add 100 XP</button>
+</div>
+
+<div class="panel">
+  <h2>GLITCH LAB</h2>
+  <button onclick="glitchEffect()">Test Visual Glitch</button>
+</div>
+
+<script>
+let coins = 0;
+let dna = 0;
+let level = 1;
+let xp = 0;
+let bots = false;
+
+function addCoins() {
+  coins += 10;
+  document.getElementById("coins").textContent = coins;
+}
+
+function addDNA() {
+  dna += 5;
+  document.getElementById("dna").textContent = dna;
+}
+
+function addXP() {
+  xp += 100;
+  level = Math.min(150, 1 + Math.floor(xp / 100));
+
+  document.getElementById("level").textContent =
+    "Level " + level;
+
+  document.getElementById("xp").textContent =
+    "XP: " + xp;
+}
+
+function toggleBots() {
+  bots = !bots;
+  document.getElementById("bots").textContent =
+    bots ? "Bots: ON (SIMULATION)" : "Bots: OFF";
+}
+
+function glitchEffect() {
+  document.body.classList.add("glitch");
+
+  setTimeout(() => {
+    document.body.classList.remove("glitch");
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
